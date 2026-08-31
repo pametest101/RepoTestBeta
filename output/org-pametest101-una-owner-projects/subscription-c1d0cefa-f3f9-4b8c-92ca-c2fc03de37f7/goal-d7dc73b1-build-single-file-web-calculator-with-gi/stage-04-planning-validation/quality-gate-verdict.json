@@ -1,0 +1,31 @@
+{
+  "gate": "planning-validation",
+  "checks": [
+    {
+      "id": "planning-handoff-exists-and-covers-all-18-criteria",
+      "pass": true,
+      "required": true,
+      "evidence": "File output/.../stage-03-planning/handoff-plan-review.md exists (342 lines, 13304 bytes). Section 5 'Acceptance Criteria Implementation Mapping' explicitly maps all CA-01 through CA-18 to concrete code implementations: CA-01 (7+3=10 via inputDigit/evaluate), CA-02 (toPrecision(12) for 0.333...), CA-03 (division-by-zero check in evaluate()), CA-04 (left-to-right: 2+3=5 then 5×4=20, history shows '5 ×'), CA-05 (duplicate decimal guard), CA-06 ('0.' on first decimal), CA-07 (toggleSign()), CA-08 (inputPercent() /100), CA-09 (allClear() resets state), CA-10 (backspace() with single-digit→'0'), CA-11 (full keydown handler with preventDefault), CA-12 (leading zero collapse), CA-13 (countSignificantDigits guard), CA-14 (Math.abs(n)>=1e15 → toExponential()), CA-15 (@media prefers-color-scheme:dark), CA-16 (mobile-first grid, min-height:44px), CA-17 (zero external URLs), CA-18 (index.html at repo root/main branch). The upstream quality gate (stage-03-planning/quality-gate-verdict.json) confirmed required_passed=true for this handoff."
+    },
+    {
+      "id": "plan-addresses-all-dominant-risks",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff Section 7 'Implementation Risks & Mitigations' covers all 4 dominant risks from the requirements document: (1) IEEE 754 noise — mitigated by toPrecision(12)→parseFloat()→String() pipeline; (2) 20 KB ceiling — mitigated by estimated ~9,800 bytes (~52% headroom, per Section 6 size budget); (3) keyboard conflicts with browser — mitigated by e.preventDefault() on all handled keys; (4) 375px responsive layout with ≥44×44px buttons — mitigated by mobile-first CSS grid with min-height:44px. Each risk has a concrete, actionable mitigation strategy."
+    },
+    {
+      "id": "plan-provides-sufficient-technical-detail-for-coding",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff Sections 2–4 provide: (a) exact HTML document structure with element IDs and data-action attributes (Section 2); (b) complete CSS architecture including CSS custom property names, dark-mode media query block, grid layout strategy, and button sizing rules (Section 3); (c) full JS state object definition, all 8 function signatures with logic descriptions (inputDigit, inputDecimal, inputOperator, evaluate, toggleSign, inputPercent, backspace, allClear), formatResult() implementation with toPrecision(12), countSignificantDigits() implementation, complete keydown handler code, and delegated click handler code (Section 4). Section 8 provides a 12-step ordered implementation sequence. Section 10 states 'No ambiguity remains in the requirements'."
+    },
+    {
+      "id": "size-budget-analyzed-with-sufficient-headroom",
+      "pass": true,
+      "required": false,
+      "evidence": "Handoff Section 6 'Size Budget Analysis' provides component-level estimates: HTML boilerplate ~800B, CSS ~3000B, JS ~4500B, button markup ~1500B, total ~9800B vs 20480B (20 KB) budget — approximately 52% headroom (~10,680 bytes). This directly addresses the dominant risk identified in the goal requirements document ('Keeping all assets inline while staying under 20 KB may be tight')."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Planning-validation gate passed: the upstream planning handoff covers all 18 acceptance criteria with concrete implementations, addresses all dominant risks with actionable mitigations, provides sufficient technical detail (state model, function signatures, CSS architecture, keyboard handling code) for the code development stage, and shows ~52% size budget headroom under the 20 KB constraint."
+}

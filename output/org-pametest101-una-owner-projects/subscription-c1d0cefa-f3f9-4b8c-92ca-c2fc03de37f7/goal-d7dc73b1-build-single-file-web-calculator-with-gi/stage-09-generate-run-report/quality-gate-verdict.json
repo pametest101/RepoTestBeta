@@ -1,0 +1,31 @@
+{
+  "gate": "generate-run-report",
+  "checks": [
+    {
+      "id": "handoff-artifact-submitted",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact artifact_id=f57092c6-af24-4f50-878d-cef1545fca49 exists with kind=STAGE_HANDOFF, status=APPROVED, content_ref='stages/generate-run-report/run-report', producer_stage_slug='generate-run-report'. Local file confirmed at output/.../stage-09-generate-run-report/handoff-run-report.md."
+    },
+    {
+      "id": "report-covers-all-18-acceptance-criteria",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact content explicitly lists CA-01 through CA-18 in a table with individual PASS verdicts and code-level evidence for each (e.g., CA-01: compute(7,'+',3)=10; CA-02: toPrecision(12)->'0.333333333333'; CA-03: b===0->NaN->showError(); CA-04: operator press evaluates pending op first; CA-05: displayStr.indexOf('.') guard; CA-06: waitingForOperand path sets displayStr='0.'; CA-07: handleSign() prepends/removes '-'; CA-08: parseFloat('50')/100=0.5; CA-09: reset() zeroes all state; CA-10: handleBackspace() slices or sets '0'; CA-11: keydown handler with preventDefault; CA-12: displayStr==='0' branch replaces; CA-13: sigDigits>=15 guard; CA-14: Math.abs(num)>1e15->toExponential(); CA-15: @media(prefers-color-scheme:dark) block; CA-16: min-width:44px;min-height:44px on all buttons; CA-17: zero external URLs, no eval(); CA-18: no build step, index.html at repo root). Score reported as 21/21."
+    },
+    {
+      "id": "report-accurately-reflects-deliverable-metrics",
+      "pass": true,
+      "required": true,
+      "evidence": "Report claims index.html is 9,490 bytes; confirmed by `wc -c index.html` output in repo-change-evidence.md ('9490 bytes — PASS (< 20 KB ceiling)') and direct shell command returning '9490 /tmp/glob-ai-hubs-worker/code/index.html'. Report claims 290 lines; confirmed by `wc -l index.html` = 290. Token count 64,044 and cost $3.4584 match goal metadata (goal.tokens_total=64044, goal.total_usage_usd=3.4584). Pipeline table lists 10 stages with correct statuses matching orchestrator data."
+    },
+    {
+      "id": "no-unintended-repo-changes-by-this-stage",
+      "pass": true,
+      "required": false,
+      "evidence": "repo-change-evidence.md (output/.../stage-09-generate-run-report/outputs/repo-change-evidence.md) explicitly states 'This stage makes NO repo-impacting source-code changes.' Git status shows ' M index.html' which is attributed to the upstream implementation stage (stage-05), not this reporting stage. The output/ directory is untracked (?? output/) and is stage artifact storage, not a source-code change."
+    }
+  ],
+  "required_passed": true,
+  "summary": "All 3 required checks pass: run-report handoff artifact submitted and APPROVED (artifact_id=f57092c6), report covers all 18 acceptance criteria with code-level evidence, and deliverable metrics (9,490 bytes, 290 lines, 64,044 tokens) are verified against ground-truth sources."
+}

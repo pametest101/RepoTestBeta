@@ -1,0 +1,31 @@
+{
+  "gate": "planning",
+  "checks": [
+    {
+      "id": "handoff-artifact-exists-and-submitted",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact artifact_id=3793127f-aedd-440d-86c1-671e0919ce09 exists with kind=STAGE_HANDOFF, content_ref='stages/planning/plan-review', status=APPROVED, consumer_stage_slugs=['code-development']. Local file output/.../stage-03-planning/handoff-plan-review.md is 13304 bytes. The artifact was created at 2026-08-31T17:00:34Z and is marked is_required=true."
+    },
+    {
+      "id": "all-18-acceptance-criteria-mapped",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff Section 5 'Acceptance Criteria Implementation Mapping' explicitly maps all CA-01 through CA-18 to concrete code implementations: CA-01 (7+3=10 via inputDigit/evaluate), CA-02 (toPrecision(12) for 0.333...), CA-03 (division-by-zero check in evaluate()), CA-04 (left-to-right: 2+3=5 then 5×4=20), CA-05 (duplicate decimal guard), CA-06 ('0.' on first decimal), CA-07 (toggleSign()), CA-08 (inputPercent() /100), CA-09 (allClear() resets state), CA-10 (backspace() with single-digit→'0'), CA-11 (full keydown handler with preventDefault), CA-12 (leading zero collapse), CA-13 (countSignificantDigits guard), CA-14 (Math.abs(n)>=1e15 → toExponential()), CA-15 (@media prefers-color-scheme:dark), CA-16 (mobile-first grid, min-height:44px), CA-17 (zero external URLs), CA-18 (index.html at repo root/main branch)."
+    },
+    {
+      "id": "size-budget-analyzed-with-headroom",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff Section 6 'Size Budget Analysis' provides component-level estimates: HTML boilerplate ~800B, CSS ~3000B, JS ~4500B, button markup ~1500B, total ~9800B vs 20480B budget — ~52% headroom. This directly addresses the dominant risk identified in the goal requirements ('Keeping all assets inline while staying under 20 KB may be tight')."
+    },
+    {
+      "id": "implementation-order-provided-for-next-stage",
+      "pass": true,
+      "required": false,
+      "evidence": "Handoff Section 8 'Implementation Order for Code Development Stage' lists 12 ordered steps from HTML skeleton through validation. Section 10 'Handoff to Code Development Stage' explicitly states 'No ambiguity remains in the requirements' and summarizes the deliverable as a single file with ~20 buttons, CSS custom properties, vanilla JS state machine, one keydown listener, and one delegated click listener."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Planning stage passed: comprehensive handoff artifact submitted covering all 18 acceptance criteria with concrete implementations, size budget analysis showing 52% headroom, and clear implementation order for the code development stage."
+}

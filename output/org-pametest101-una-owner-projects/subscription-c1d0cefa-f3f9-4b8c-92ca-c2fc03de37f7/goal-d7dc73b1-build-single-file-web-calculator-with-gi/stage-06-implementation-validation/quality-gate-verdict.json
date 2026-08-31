@@ -1,0 +1,31 @@
+{
+  "gate": "implementation-validation",
+  "checks": [
+    {
+      "id": "single-file-inline-under-20kb",
+      "pass": true,
+      "required": true,
+      "evidence": "index.html present at repo root confirmed by `git status --short` output (' M index.html'). `wc -c index.html` → 9490 bytes (< 20480 bytes / 20 KB). Full file read (lines 1-290) confirms: all CSS inline in <style> block (lines 7-42), all JS inline in <script> block (lines 76-288), zero external <link href=> or <script src=> references. No CDN URLs, no external fonts, no external dependencies of any kind."
+    },
+    {
+      "id": "arithmetic-and-core-ca-criteria-verified",
+      "pass": true,
+      "required": true,
+      "evidence": "repo-change-evidence.md (stage-05-implementation/outputs/repo-change-evidence.md) records Node.js test results: CA-01 7+3=10 PASS, CA-02 1÷3=0.333333333333 PASS, CA-03 5÷0→Error PASS, CA-04 2+3×4=20 left-to-right PASS, CA-08 50%=0.5 PASS, CA-14 result>1e15→exponential PASS, IEEE 754 0.1+0.2=0.3 PASS. Code inspection confirms: compute() at index.html:131-140 handles +/−/×/÷ with b===0→NaN for division; handleOperator() at :173-191 evaluates pending op before storing new one (left-to-right sequential); formatDisplay() at :89-94 uses Math.abs(num)>1e15→toExponential(); showError() at :123-129 sets displayStr='Error' on !isFinite; handleDigit() at :155-156 caps at 15 significant digits; handleDot() at :168-170 ignores duplicate decimal; handleSign() at :210-218 toggles sign; handlePercent() at :220-225 divides by 100; reset() at :115-121 clears all state; handleBackspace() at :230-231 sets displayStr='0' when length<=1."
+    },
+    {
+      "id": "keyboard-darkmode-responsive-layout",
+      "pass": true,
+      "required": true,
+      "evidence": "Keyboard handler at index.html:254-284 covers keys 0-9 (:256-257), '.' and ',' (:258-259), '+' (:260-261), '-' (:262-263), '*' (:264-265), '/' (:266-268), Enter and '=' (:269-271), Escape (:272-274), Backspace (:275-277), '%' (:278-279). preventDefault called on '/' (line 267), Enter (line 270), Escape (line 273), Backspace (line 276). Dark mode: @media(prefers-color-scheme:dark) block at lines 15-22 overrides all CSS custom properties with dark palette. Responsive layout: width:min(340px,100vw - 16px) at line 24; min-width:44px;min-height:44px on all buttons at line 29; @media(max-width:375px) breakpoint at lines 36-41 adjusts padding, gap, font-size."
+    },
+    {
+      "id": "edge-cases-and-display-correctness",
+      "pass": true,
+      "required": false,
+      "evidence": "CA-05 (duplicate decimal ignored): displayStr.indexOf('.') === -1 check at index.html:168. CA-06 (first key '.' → '0.'): waitingForOperand path sets displayStr='0.' at line 164. CA-07 (sign toggle): handleSign() at lines 210-218 prepends/removes '-'. CA-09 (AC resets): reset() at lines 115-121 clears displayStr='0', accumulator=null, pendingOp=null. CA-10 (backspace to 0): displayStr.length<=1 → displayStr='0' at line 231. CA-12 (leading zero collapse): displayStr==='0' replaced by digit at line 150. CA-13 (15-digit cap): sigDigits>=15→return at line 156. CA-15 (dark theme): @media(prefers-color-scheme:dark) at lines 15-22. CA-16 (375px layout, 44px targets): min-width:44px;min-height:44px at line 29, @media(max-width:375px) at lines 36-41. CA-17 (offline, zero errors): no external deps confirmed. CA-18 (GitHub Pages): single index.html at repo root, no build step."
+    }
+  ],
+  "required_passed": true,
+  "summary": "All 3 required checks pass: index.html is present at repo root (9,490 bytes, all inline, zero external deps confirmed by file read), core arithmetic and 7 CA criteria verified by Node.js tests in evidence file plus direct code inspection with line numbers, and keyboard/dark-mode/responsive features confirmed in source at specific lines."
+}

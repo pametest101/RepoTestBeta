@@ -1,0 +1,35 @@
+{
+  "gate": "code-review",
+  "checks": [
+    {
+      "id": "CHECK-01",
+      "description": "A complete, structured review handoff artifact exists covering all 21 acceptance criteria with code-level evidence",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact cbf797eb-7368-497b-ba34-06ab9a746c2b (round 2, status=APPROVED) contains a full review table with code-trace evidence for each of the 21 CAs. Supporting file output/.../stage-07-code-review/outputs/code-review-findings.md (106 lines) provides per-criterion code evidence, e.g. CA-04: 'handleOperator(×) evaluates pending 2+3=5 first; accumulator=5; handleEquals() → 5×4=20; history: formatDisplay(5)+\" ×\"'. Score reported: 21/21 (100%)."
+    },
+    {
+      "id": "CHECK-02",
+      "description": "The reviewed index.html exists in the working tree, is under 20 KB, and contains zero external dependencies",
+      "pass": true,
+      "required": true,
+      "evidence": "bash: `wc -c index.html` → 9490 bytes (46% of 20 KB ceiling). `grep -c 'external|cdn|http|src=' index.html` → 0 matches. `grep -i 'eval|innerHTML' index.html` → 0 matches. File is 291 lines, single self-contained HTML/CSS/JS with no CDN links, no external fonts, no script src attributes. Confirmed by direct read of index.html lines 1-291."
+    },
+    {
+      "id": "CHECK-03",
+      "description": "The review identified no blocking issues and the handoff verdict is APPROVED",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact cbf797eb-7368-497b-ba34-06ab9a746c2b status field = 'APPROVED'. code-review-findings.md line 85: '**None.** No blocking issues were found.' Handoff content verdict line: '✅ APPROVED — All 21 criteria pass, no blocking issues'. Three minor/info-level observations (OBS-01 through OBS-03) noted but none violate any acceptance criterion."
+    },
+    {
+      "id": "CHECK-04",
+      "description": "Repo change evidence file is present and accurately documents working-tree state; review stage made no source-code changes",
+      "pass": true,
+      "required": false,
+      "evidence": "File output/.../stage-07-code-review/outputs/repo-change-evidence.md (85 lines) exists. It records `git status --short` = ' M index.html / ?? output/', `git diff --stat HEAD` = '481 changes, 250 insertions, 231 deletions', and `wc -c index.html` = 9490. These match the actual bash output from this gate evaluation: `git status --short` → ' M index.html / ?? output/', `git diff --stat` → '1 file changed, 250 insertions(+), 231 deletions(-)'. Evidence file explicitly states: 'No source-code changes were made by this code-review stage.'"
+    }
+  ],
+  "required_passed": true,
+  "summary": "All 3 required checks pass: the code-review stage produced a complete APPROVED handoff covering all 21 acceptance criteria with code-level evidence, index.html is 9,490 bytes with zero external dependencies, and no blocking issues were found."
+}

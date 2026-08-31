@@ -1,0 +1,31 @@
+{
+  "gate": "researching-code-design",
+  "checks": [
+    {
+      "id": "handoff-artifact-complete",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact (artifact_id: 4cc82665-8c4b-4a12-9427-42d78bccbed5, status=APPROVED, content_ref='stages/researching-code-design/research-output') is present and covers all 18 acceptance criteria (CA-01 through CA-18) with per-criterion evidence. Local file confirmed at stage-01-researching-code-design/handoff-research-output.md (204 lines). Two gaps explicitly identified: GAP-1 (Error state not reset in keydown handler) and GAP-2 (Backspace missing e.preventDefault())."
+    },
+    {
+      "id": "gaps-accurate-and-actionable",
+      "pass": true,
+      "required": true,
+      "evidence": "GAP-1 verified in index.html line 244 (click handler has Error reset: 'if (current === \"Error\" && btn.dataset.action !== \"clear\") clearAll()') vs lines 251-265 (keydown handler has NO equivalent guard). GAP-2 verified in index.html lines 259-264: Backspace branch does not call e.preventDefault(), while Enter/= at line 256 does. Both bugs are real and the handoff provides concrete fix code for each."
+    },
+    {
+      "id": "stage-is-research-only-no-repo-changes",
+      "pass": true,
+      "required": true,
+      "evidence": "git status --short output: '?? output/' only — no tracked files modified. repo-change-evidence.md states 'No source files were modified' and git diff shows no output. index.html still contains the two identified bugs (no Error reset in keydown, no Backspace preventDefault), confirming no code was changed during this stage."
+    },
+    {
+      "id": "size-budget-analysis-present",
+      "pass": true,
+      "required": false,
+      "evidence": "Handoff section '3. Architecture Decisions — Size Budget' table shows: current index.html=7,267 bytes, projected after fixes=~7,417 bytes, budget remaining=~12,900 bytes. repo-change-evidence.md confirms 'wc -c index.html: 7267 bytes < 20480 bytes'. 20 KB constraint is not at risk."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Research & Design stage passed: complete handoff artifact produced covering all 18 CAs, two real keyboard-handling bugs correctly identified (GAP-1: no Error reset in keydown; GAP-2: Backspace missing preventDefault), no repo changes made, 20 KB budget confirmed safe."
+}

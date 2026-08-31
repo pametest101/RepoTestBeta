@@ -1,0 +1,31 @@
+{
+  "gate": "code-review-validation",
+  "checks": [
+    {
+      "id": "handoff-verdict-approved",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact cbf797eb-7368-497b-ba34-06ab9a746c2b from stage 'code-review' (stage_execution_id=cc02f47e-0961-4036-b9e8-70ef85e4301a, round=2) has artifact status='APPROVED' and content verdict: '✅ APPROVED — All 21 criteria pass, no blocking issues'. Blocking Issues section explicitly states: 'None. No blocking issues were found.'"
+    },
+    {
+      "id": "file-size-under-20kb",
+      "pass": true,
+      "required": true,
+      "evidence": "wc -c index.html → 9490 bytes (46% of 20 KB ceiling). Working tree shows ' M index.html' (git status --short); git diff --stat shows 1 file changed, 250 insertions(+), 231 deletions(-). File is present and well within the 20 KB constraint."
+    },
+    {
+      "id": "all-18-acceptance-criteria-reviewed-and-passed",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff content table lists CA-01 through CA-18 plus Size, HTML, Console — all 21 marked ✅ PASS. Code inspection confirms: CA-03 (div-by-zero → NaN → showError() → 'Error', index.html:136); CA-04 (left-to-right: handleOperator evaluates pending before storing new op, index.html:176-188, 2+3×4=20 verified by trace); CA-02 (toPrecision(12) → 0.333333333333, index.html:92); CA-10 (backspace: length<=1 → '0', index.html:230-231); CA-13 (sigDigits>=15 guard, index.html:156); CA-14 (Math.abs>1e15 → toExponential, index.html:91); CA-15 (@media prefers-color-scheme:dark, index.html:15); CA-16 (min-width:44px;min-height:44px on buttons, index.html:29; @media max-width:375px, index.html:36); CA-11 (keydown handler covers all required keys with e.preventDefault() on Enter/Escape/Backspace/slash, index.html:254-284)."
+    },
+    {
+      "id": "zero-external-dependencies",
+      "pass": true,
+      "required": false,
+      "evidence": "Full read of index.html (291 lines, 9490 bytes) shows no <link> tags with external URLs, no <script src=...> with external URLs, no CDN references, no external font or icon imports. All CSS (lines 7-42) and JS (lines 76-288) are fully inline."
+    }
+  ],
+  "required_passed": true,
+  "summary": "All 3 required checks pass: code-review handoff is APPROVED with 21/21 criteria verified, index.html is 9490 bytes (under 20 KB), and code inspection confirms correctness of key logic paths (left-to-right eval, div-by-zero, backspace, digit cap, dark theme, keyboard handling)."
+}

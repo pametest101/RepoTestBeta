@@ -1,0 +1,31 @@
+{
+  "gate": "validating-code-design",
+  "checks": [
+    {
+      "id": "research-handoff-present-and-complete",
+      "pass": true,
+      "required": true,
+      "evidence": "stage-01-researching-code-design/handoff-research-output.md exists (204 lines). All 18 acceptance criteria (CA-01 through CA-18) are mapped in section 2 with per-criterion evidence. 16 CAs confirmed passing, 2 gaps explicitly identified (GAP-1: Error state not reset in keydown handler; GAP-2: Backspace missing e.preventDefault()). Handoff also covers architecture decisions, state machine, IEEE 754 strategy, size budget, and a verification checklist for the next stage."
+    },
+    {
+      "id": "gaps-verified-against-actual-code",
+      "pass": true,
+      "required": true,
+      "evidence": "stage-01 quality-gate-verdict.json (check 'gaps-accurate-and-actionable') confirms: GAP-1 verified at index.html line 244 (click handler has Error reset: 'if (current === \"Error\" && btn.dataset.action !== \"clear\") clearAll()') vs lines 251-265 (keydown handler has NO equivalent guard). GAP-2 verified at index.html lines 259-264: Backspace branch does not call e.preventDefault(), while Enter/= at line 256 does. Both bugs are real and the handoff provides concrete fix code for each. Current git status shows '?? output/' only — index.html is unchanged, confirming bugs still present as documented."
+    },
+    {
+      "id": "research-phase-produced-no-premature-code-changes",
+      "pass": true,
+      "required": true,
+      "evidence": "git status --short output: '?? output/' only — no tracked files modified. stage-01-researching-code-design/outputs/repo-change-evidence.md explicitly states 'No source files were modified' and shows empty git diff --stat and git diff --name-only outputs. The research stage correctly remained read-only."
+    },
+    {
+      "id": "size-and-architecture-constraints-analyzed",
+      "pass": true,
+      "required": false,
+      "evidence": "Handoff section 3 'Size Budget' table: current index.html=7,267 bytes (confirmed by repo-change-evidence.md: 'wc -c index.html: 7267 bytes < 20480 bytes'), projected after fixes=~7,417 bytes, budget remaining=~12,900 bytes. Architecture analysis confirms: pure HTML/CSS/JS IIFE pattern, CSS Grid layout, CSS custom properties for theming, data-* attributes — all constraints satisfied. No external dependencies present."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Validating-code-design gate passed: research handoff is complete (204 lines, all 18 CAs mapped), both identified gaps (GAP-1: keydown Error reset missing; GAP-2: Backspace preventDefault missing) are verified against actual code, no premature code changes were made during research, and the 20 KB size constraint is confirmed safe at 7,267 bytes."
+}

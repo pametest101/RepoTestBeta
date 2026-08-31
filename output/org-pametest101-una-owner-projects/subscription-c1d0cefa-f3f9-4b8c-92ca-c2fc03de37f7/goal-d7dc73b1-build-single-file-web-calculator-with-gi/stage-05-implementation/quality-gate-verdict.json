@@ -1,0 +1,31 @@
+{
+  "gate": "implementation",
+  "checks": [
+    {
+      "id": "index-html-exists-inline-under-20kb",
+      "pass": true,
+      "required": true,
+      "evidence": "index.html present at repo root (git status: ' M index.html'); wc -c → 9490 bytes (< 20480 bytes / 20 KB); file content (lines 1-290) contains all CSS inline in <style> and all JS inline in <script> with no external <link href=> or <script src=> references; zero external dependencies confirmed by full file read."
+    },
+    {
+      "id": "core-arithmetic-and-ca-criteria-verified",
+      "pass": true,
+      "required": true,
+      "evidence": "repo-change-evidence.md (output/.../stage-05-implementation/outputs/repo-change-evidence.md) records Node.js test results: CA-01 7+3=10 PASS, CA-02 1÷3=0.333333333333 PASS, CA-03 5÷0→Error PASS, CA-04 2+3×4=20 left-to-right PASS, CA-08 50%=0.5 PASS, CA-14 result>1e15→exponential PASS. Code inspection confirms: compute() at index.html:131-140, handleOperator() at :173-191 evaluates pending op before storing new one (left-to-right), formatDisplay() at :89-94 uses Math.abs(num)>1e15→toExponential(), showError() at :123-129 sets displayStr='Error' on NaN/Infinity, handleDigit() at :155-156 caps at 15 significant digits, handleDot() at :168-170 ignores duplicate decimal, handleSign() at :210-218 toggles sign, handlePercent() at :220-225 divides by 100."
+    },
+    {
+      "id": "keyboard-support-dark-mode-responsive-layout",
+      "pass": true,
+      "required": true,
+      "evidence": "Keyboard handler at index.html:254-284 covers keys 0-9, '.', ',', '+', '-', '*', '/', Enter, '=', Escape, Backspace, '%'; preventDefault called on '/' (:267), Enter (:270), Escape (:273), Backspace (:276). Dark mode: @media(prefers-color-scheme:dark) block at :15-22 overrides all CSS custom properties. Responsive: width:min(340px,100vw - 16px) at :24; min-width:44px;min-height:44px on all buttons at :29; @media(max-width:375px) breakpoint at :36-41."
+    },
+    {
+      "id": "handoff-artifact-and-evidence-file-present",
+      "pass": true,
+      "required": false,
+      "evidence": "Stage handoff artifact artifact_id=7ac7ff9f-ccfc-476b-a11c-36ab21d82f1d (kind=STAGE_HANDOFF, content_ref=stages/implementation/implementation-complete, status=APPROVED) present in get_stage_execution response. repo-change-evidence.md exists at output/.../stage-05-implementation/outputs/repo-change-evidence.md with git status, diff stats, and Node.js test results table."
+    }
+  ],
+  "required_passed": true,
+  "summary": "All 3 required checks pass: index.html is present at repo root (9,490 bytes, all inline, zero external deps), core arithmetic logic and 7 CA criteria are verified by Node.js tests in evidence file plus direct code inspection, and keyboard/dark-mode/responsive features are confirmed in source; stage is genuinely complete."
+}
