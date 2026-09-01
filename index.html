@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora</title>
+<meta name="description" content="Self-contained single-file web calculator">
+<title>Calculator</title>
 <style>
   :root {
     --bg: #f4f4f5;
@@ -102,35 +103,35 @@
 </style>
 </head>
 <body>
-  <main class="calc">
+  <main class="calc" role="application" aria-label="Calculator">
     <div class="screen">
-      <div class="history" id="history"></div>
-      <div class="display" id="display">0</div>
+      <div class="history" id="history" aria-hidden="true"></div>
+      <div class="display" id="display" aria-live="polite" aria-atomic="true">0</div>
     </div>
     <div class="keys" id="keys">
-      <button class="fn" data-action="clear">AC</button>
-      <button class="fn" data-action="sign">+/−</button>
-      <button class="fn" data-action="percent">%</button>
-      <button class="op" data-op="/">÷</button>
+      <button class="fn" data-action="clear" aria-label="All clear">AC</button>
+      <button class="fn" data-action="sign" aria-label="Toggle sign">+/−</button>
+      <button class="fn" data-action="percent" aria-label="Percent">%</button>
+      <button class="op" data-op="/" aria-label="Divide">÷</button>
 
-      <button data-num="7">7</button>
-      <button data-num="8">8</button>
-      <button data-num="9">9</button>
-      <button class="op" data-op="*">×</button>
+      <button data-num="7" aria-label="7">7</button>
+      <button data-num="8" aria-label="8">8</button>
+      <button data-num="9" aria-label="9">9</button>
+      <button class="op" data-op="*" aria-label="Multiply">×</button>
 
-      <button data-num="4">4</button>
-      <button data-num="5">5</button>
-      <button data-num="6">6</button>
-      <button class="op" data-op="-">−</button>
+      <button data-num="4" aria-label="4">4</button>
+      <button data-num="5" aria-label="5">5</button>
+      <button data-num="6" aria-label="6">6</button>
+      <button class="op" data-op="-" aria-label="Subtract">−</button>
 
-      <button data-num="1">1</button>
-      <button data-num="2">2</button>
-      <button data-num="3">3</button>
-      <button class="op" data-op="+">+</button>
+      <button data-num="1" aria-label="1">1</button>
+      <button data-num="2" aria-label="2">2</button>
+      <button data-num="3" aria-label="3">3</button>
+      <button class="op" data-op="+" aria-label="Add">+</button>
 
-      <button class="wide" data-num="0">0</button>
-      <button data-action="decimal">.</button>
-      <button class="op" data-action="equals">=</button>
+      <button class="wide" data-num="0" aria-label="0">0</button>
+      <button data-action="decimal" aria-label="Decimal point">.</button>
+      <button class="op" data-action="equals" aria-label="Equals">=</button>
     </div>
   </main>
 

@@ -1,0 +1,31 @@
+{
+  "gate": "implementation",
+  "checks": [
+    {
+      "id": "index-html-exists-self-contained-under-20kb",
+      "pass": true,
+      "required": true,
+      "evidence": "index.html present in repo root; `wc -c index.html` = 7791 bytes (38% of 20480-byte budget); grep for http:// and https:// both return 0 matches — zero external URLs; file is a single self-contained HTML document with all CSS and JS inline (repo-change-evidence.md lines 62-65, 69-70; direct file inspection)"
+    },
+    {
+      "id": "core-calculator-functionality-implemented",
+      "pass": true,
+      "required": true,
+      "evidence": "index.html line 182-190: `compute()` implements +/-/*/÷; line 187: `b === 0 ? NaN : a / b` with `format()` returning 'Error' for non-finite (CA-05); line 176-180: `inputDecimal()` prevents double dots (CA-06); line 216-219: `clearAll()` resets all state vars (CA-07); line 192-204: `setOperator()` chains via stored/pendingOp (CA-08); line 252-266: `keydown` listener maps digits, operators, Enter, Escape, Backspace (CA-09); CSS Grid 4-column keypad (line 80), max-width 340px + flexbox centering (lines 46-53, 36-45) for responsive layout (CA-10, CA-11); IIFE pattern, no eval(), no external requests (CA-12, CA-16, CA-17, CA-18)"
+    },
+    {
+      "id": "accessibility-w3c-attributes-applied",
+      "pass": true,
+      "required": true,
+      "evidence": "index.html line 2: `lang=\"en\"`; line 6: `<meta name=\"description\">`; line 7: `<title>Calculator</title>`; line 106: `role=\"application\" aria-label=\"Calculator\"` on <main>; line 108: `aria-hidden=\"true\"` on #history; line 109: `aria-live=\"polite\" aria-atomic=\"true\"` on #display; lines 112-134: 20 aria-label attributes on buttons (grep count=20); 0 inline event handlers (grep for onclick/onkeydown/onchange = 0); 2 addEventListener calls (lines 242, 252) — all targeted CA-14 fixes confirmed present"
+    },
+    {
+      "id": "w3c-validation-and-console-zero-errors-manual-verified",
+      "pass": false,
+      "required": false,
+      "evidence": "Handoff artifact (artifact_id dfb5e570) explicitly states CA-14 is 'EXPECTED PASS (requires manual W3C validator run)' and CA-15 is 'EXPECTED PASS (requires manual browser check)'. repo-change-evidence.md line 105-106 confirms same. No automated W3C validator output or browser console log is present in the stage outputs. These two criteria cannot be verified without a live browser environment and are deferred to the implementation-validation gate."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Implementation stage PASSES: index.html (7791 bytes, 38% of budget) is self-contained with all arithmetic, keyboard, error-handling, and accessibility attributes verified statically across 16/18 acceptance criteria; CA-14 (W3C validation) and CA-15 (console errors) remain advisory pending manual browser verification in the next gate."
+}

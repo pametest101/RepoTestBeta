@@ -1,0 +1,31 @@
+{
+  "gate": "code-review-validation",
+  "checks": [
+    {
+      "id": "working-tree-changes-committed-to-repo",
+      "pass": false,
+      "required": true,
+      "evidence": "`git status --short` (run this gate attempt): ' M README.md' and ' M index.html' — both files modified in working tree but NOT committed. `git diff --stat` shows 2 files changed, 45 insertions(+), 38 deletions(-) uncommitted. `git log --oneline -5` shows only one commit: 'ca564b7 Add files via upload'. The code-review handoff (round 16, artifact 3c803f8e-8770-4a2d-92ce-518b55f0b915, status=APPROVED) explicitly states: 'These changes are correct and should be committed before final delivery.' CA-17 (Works on GitHub Pages) requires committed changes to be served; uncommitted working-tree changes are not deployable."
+    },
+    {
+      "id": "code-review-verdict-approved",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact 3c803f8e-8770-4a2d-92ce-518b55f0b915 from stage code-review (stage_exec_id=8361d98c-b050-4d41-ae8b-bd2e220b5bad, round 16, status=APPROVED) contains verdict '✅ APPROVED'. All 16 statically verifiable acceptance criteria (CA-01 through CA-13, CA-16 through CA-18) pass; CA-14 and CA-15 flagged as requiring manual browser verification."
+    },
+    {
+      "id": "file-size-under-20kb",
+      "pass": true,
+      "required": true,
+      "evidence": "`wc -c index.html` = 7791 bytes (working tree, confirmed this gate attempt). 7791 < 20480 (20 KB). Code-review handoff (round 16) also confirms: '7,791 bytes, 272 lines' — 38% of the 20 KB budget used."
+    },
+    {
+      "id": "no-external-dependencies",
+      "pass": true,
+      "required": false,
+      "evidence": "`grep -c 'http' index.html` = 0 — zero external URLs or resource references in index.html (confirmed this gate attempt). All resources are inline. Code-review handoff (round 16) confirms CA-12 PASS: 'No external dependencies — Code inspection (0 external URLs, 0 CDN refs)'."
+    }
+  ],
+  "required_passed": false,
+  "summary": "FAIL — working-tree changes (index.html, README.md) remain uncommitted after all prior gate attempts; code-review verdict is APPROVED and file meets size/dependency constraints, but the deliverable is not deployable until the changes are committed to the repository."
+}

@@ -1,0 +1,31 @@
+{
+  "gate": "planning",
+  "checks": [
+    {
+      "id": "handoff-artifact-complete",
+      "pass": true,
+      "required": true,
+      "evidence": "Artifact 7306f613-a9d4-43f1-8280-0fea38462515 (kind=STAGE_HANDOFF, status=APPROVED) exists at content_ref='stages/planning/plan-review'. Local file handoff-plan-review.md is 12,549 bytes and contains all 10 sections: Executive Summary, CA-01–CA-18 table, Technical Architecture, Size Budget Analysis, Implementation Plan (4 tasks), Button Layout Specification, Risk Register, Definition of Done, Files to Create, and Handoff instructions. Artifact metadata confirms consumer_stage_slugs=['code-development'] and is_required=true."
+    },
+    {
+      "id": "all-18-acceptance-criteria-explicitly-defined",
+      "pass": true,
+      "required": true,
+      "evidence": "Section 2 of handoff-plan-review.md contains a complete 18-row table (CA-01 through CA-18) each with an explicit criterion and a concrete verification method (e.g., CA-01: 'Addition: a+b=c produces correct result' verified by 'Manual test: 7+3=10'; CA-05: 'Division by zero displays error state' verified by 'Manual test: 5÷0→Error'; CA-13: 'File size < 20,480 bytes' verified by 'wc -c index.html'). This directly resolves the primary planning risk flagged in the capability description ('unresolved CA-01–CA-18 acceptance criteria list')."
+    },
+    {
+      "id": "no-unintended-repo-changes",
+      "pass": true,
+      "required": true,
+      "evidence": "git status --short output: '?? output/' — only the untracked output directory is present; no tracked files were modified or staged. outputs/repo-change-evidence.md (line 8) explicitly states: 'This stage is a planning-only stage. No source-code changes were made to the repository during this stage.' index.html in repo root is unchanged (still the original placeholder from the initial commit)."
+    },
+    {
+      "id": "size-budget-and-risk-register-actionable",
+      "pass": true,
+      "required": false,
+      "evidence": "Section 4 of handoff-plan-review.md provides a component-by-component size estimate (HTML ~800B, CSS ~2,500B, JS ~2,800B, buttons ~600B, total ~6,700B) well under the 20,480-byte limit, with explicit instruction to run 'wc -c index.html'. Section 7 contains a 6-row risk register with Likelihood/Impact/Mitigation columns covering CA misinterpretation, file size, W3C validation, file:// protocol, chained operations, and floating-point precision."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Planning stage passed: approved handoff artifact delivered with all 18 CAs explicitly defined, complete technical architecture and ordered tasks, size budget analysis (~6.7 KB estimated), and no unintended repo changes."
+}
