@@ -1,0 +1,31 @@
+{
+  "gate": "code-review",
+  "checks": [
+    {
+      "id": "review-handoff-artifact-complete",
+      "pass": true,
+      "required": true,
+      "evidence": "Artifact 3c803f8e (round 16, status=APPROVED) contains a full CA-01–CA-18 table with method and status per criterion. 16/18 pass statically; CA-14 (W3C validation) and CA-15 (console errors) correctly flagged as requiring manual browser verification. Handoff is addressed to consumer stage 'code-review-validation' and marked is_required=true."
+    },
+    {
+      "id": "index-html-statically-verifiable-criteria-pass",
+      "pass": true,
+      "required": true,
+      "evidence": "Direct inspection of index.html (7,791 bytes = 38% of 20 KB budget): lang=en (line 2); Math.round(n*1e12)/1e12 floating-point guard (line 151); NaN→'Error' via !isFinite (line 150); b===0?NaN:a/b division-by-zero guard (line 187); decimal guard current.includes('.') (line 178); clearAll resets current/stored/pendingOp/freshEntry (lines 144-147); keydown handler with Enter/Escape/Backspace (lines 252-260); max-width:340px responsive layout (line 48); 0 matches for eval/innerHTML/document.write; 0 external URLs. All statically verifiable CA-01–CA-13, CA-16–CA-18 confirmed."
+    },
+    {
+      "id": "repo-change-evidence-file-exists-and-accurate",
+      "pass": true,
+      "required": true,
+      "evidence": "File output/.../stage-07-code-review/outputs/repo-change-evidence.md exists (3,029 bytes). Contents match actual git status --short (' M README.md', ' M index.html', '?? output/') and git diff --stat ('2 files changed, 45 insertions(+), 38 deletions(-)'). Documents all 7 index.html changes (lang, title, meta description, ARIA landmarks, aria-hidden, aria-live, aria-labels on 19 buttons) and README.md translation. Commands table includes wc -c (7791), grep scans for eval/innerHTML/document.write/external URLs (all 0 matches)."
+    },
+    {
+      "id": "working-tree-changes-committed",
+      "pass": false,
+      "required": false,
+      "evidence": "git status --short shows ' M README.md' and ' M index.html' — both modified in working tree but not staged or committed. The stage handoff (all 16 rounds) explicitly notes 'These changes are correct and should be committed before final delivery' but no commit was made. Stage is still ACTIVE (finished_at=null), so this is a pre-completion gap. Changes are accessibility/localization fixes (lang=en, ARIA attributes, English README) applied in attempt 2 and carried through all 16 attempts uncommitted."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Code review handoff complete with full CA-01–CA-18 coverage and accurate repo evidence; all 3 required checks pass; working-tree accessibility fixes (lang, ARIA, README) remain uncommitted (advisory gap only)."
+}

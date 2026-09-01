@@ -1,0 +1,31 @@
+{
+  "gate": "researching-code-design",
+  "checks": [
+    {
+      "id": "handoff-artifact-produced",
+      "pass": true,
+      "required": true,
+      "evidence": "Artifact b0696f3e-3d95-40e3-a581-3f1c6b2d8051 exists with kind=STAGE_HANDOFF, content_ref=stages/researching-code-design/research-output, status=APPROVED, consumer_stage_slugs=[\"code-development\"]. Confirmed via get_stage_execution response: artifacts[0].kind=STAGE_HANDOFF, artifacts[0].status=APPROVED, artifacts[0].metadata.consumer_stage_slugs=[\"code-development\"]."
+    },
+    {
+      "id": "all-18-ca-mapped-with-gap-analysis",
+      "pass": true,
+      "required": true,
+      "evidence": "Handoff artifact content section '3. Acceptance Criteria Mapping (CA-01 to CA-18)' enumerates all 18 criteria (CA-01 through CA-18) with columns: Criterion, Current Status, Gap. File: output/.../stage-01-researching-code-design/handoff-research-output.md lines 69-94. Summary states '16/18 criteria already passing; CA-05 needs lang fix; CA-06 needs browser verification.'"
+    },
+    {
+      "id": "no-unintended-repo-changes",
+      "pass": true,
+      "required": true,
+      "evidence": "git status --short output: '?? output/' only — no modifications to tracked files (index.html, README.md unchanged). repo-change-evidence.md (outputs/repo-change-evidence.md line 7) explicitly states: 'None. This stage performs analysis and design only.' Stage is research-only; no source changes expected or made."
+    },
+    {
+      "id": "implementation-checklist-for-next-stage",
+      "pass": true,
+      "required": false,
+      "evidence": "Handoff artifact section '5. Implementation Checklist for Code Development Stage' (handoff-research-output.md lines ~130-150) lists 16 specific actionable items: lang fix, title fix, meta description, ARIA attributes on main/display/history/buttons, file size verification, W3C validation, browser testing at 375px/1440px, keyboard input test, division-by-zero test, chained operations test, file:// protocol test, README update."
+    }
+  ],
+  "required_passed": true,
+  "summary": "Research & Design stage produced a complete, approved handoff artifact with full CA-01–CA-18 mapping, gap analysis, and implementation checklist; no unintended repo changes; all 3 required checks pass."
+}
